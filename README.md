@@ -148,12 +148,12 @@ GPS   Compass  ESC Outputs
 <tr>
 <td align="center">
 <img src="images/side%20view.jpeg" width="320"><br>
-<b>GPS Module Installation</b>
+<b>Side FULL View</b>
 </td>
 
 <td align="center">
 <img src="images/back%20view.jpeg" width="320"><br>
-<b>Receiver Connections</b>
+<b>Back View</b>
 </td>
 </tr>
 </table>
