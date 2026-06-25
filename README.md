@@ -10,6 +10,45 @@ The primary objective of this project was to build a stable, mission-capable dro
 
 ---
 
+## Repository Structure
+
+```
+Pixhawk-Drone-Project/
+├── README.md
+├── config/
+│   └── flight-modes.md
+├── diagrams/
+│   ├── Pixhawk System Architecture.png
+│   └── wiring diagram.jpg
+├── docs/
+│   ├── assembly_guide.md
+│   ├── calibration_guide.md
+│   └── wiring diagram.jpg
+├── hardware/
+│   └── components_list.md
+├── images/
+│   ├── back view.jpeg
+│   ├── pixhawk image.jpeg
+│   ├── side view.jpeg
+│   └── top view.jpeg
+├── mission_planner/
+│   ├── parameters.md
+│   ├── Standard Params.png
+│   └── screenshots/
+│       ├── fail safe caliberation.png
+│       ├── frame.png
+│       ├── gauges.png
+│       ├── MS Home Interface.png
+│       ├── params tuning.png
+│       ├── path mapping.png
+│       ├── radio caliberation.png
+│       └── Standard Params.png
+└── videos/
+    └── flight_demo.mp4
+```
+
+---
+
 # Key Features
 
 - Autonomous Waypoint Navigation
@@ -35,10 +74,10 @@ The primary objective of this project was to build a stable, mission-capable dro
 | Pixhawk Flight Controller | 1 |
 | Brushless Motors | 4 |
 | ESCs (Electronic Speed Controllers) | 4 |
-| GPS Module | 1 |
-| Compass Module | 1 |
+| GPS Module (Neo-M8N) | 1 |
+| Compass Module (Integrated with GPS) | 1 |
 | FlySky FS-i6 Transmitter | 1 |
-| FlySky Receiver | 1 |
+| FlySky iA6B Receiver | 1 |
 | PPM Encoder | 1 |
 | Power Module | 1 |
 | LiPo Battery | 1 |
@@ -47,9 +86,13 @@ The primary objective of this project was to build a stable, mission-capable dro
 | Propellers | 4 |
 | Landing Gear | 1 Set |
 
+See [Components List](hardware/components_list.md) for the full bill of materials and wiring details.
+
 ---
 
 # System Architecture
+
+![Pixhawk System Architecture](diagrams/Pixhawk%20System%20Architecture.png)
 
 ```text
 FlySky Transmitter
@@ -79,39 +122,43 @@ GPS   Compass  ESC Outputs
              Motor4
 ```
 
+### Wiring Diagram
+
+![Wiring Diagram](diagrams/wiring%20diagram.jpg)
+
 ---
 
 # Hardware Setup
-
 
 ### Hardware Gallery
 
 <table>
 <tr>
 <td align="center">
-<img src="images/top view.jpg" width="320"><br>
+<img src="images/top%20view.jpeg" width="320"><br>
 <b>Top View</b>
 </td>
 
 <td align="center">
-<img src="images/pixhawk image.jpg" width="320"><br>
+<img src="images/pixhawk%20image.jpeg" width="320"><br>
 <b>Pixhawk Connections</b>
 </td>
 </tr>
 
 <tr>
 <td align="center">
-<img src="images/side view.jpg" width="320"><br>
+<img src="images/side%20view.jpeg" width="320"><br>
 <b>GPS Module Installation</b>
 </td>
 
 <td align="center">
-<img src="images/back view.jpg" width="320"><br>
+<img src="images/back%20view.jpeg" width="320"><br>
 <b>Receiver Connections</b>
 </td>
 </tr>
+</table>
 
-
+---
 
 # Flight Demonstration
 
@@ -139,6 +186,8 @@ The drone was successfully tested in both manual and autonomous flight modes.
 ---
 
 # Flight Modes
+
+See [Flight Modes Configuration](config/flight-modes.md) for switch assignments and detailed setup.
 
 ## Stabilize Mode
 
@@ -217,6 +266,8 @@ The drone was configured using Mission Planner.
 - Battery Monitoring
 - Failsafe Configuration
 
+See [Mission Planner Parameters](mission_planner/parameters.md) for the configured parameter set.
+
 ---
 
 # Mission Planner Screenshots
@@ -224,25 +275,49 @@ The drone was configured using Mission Planner.
 <table>
 <tr>
 <td align="center">
-<img src="mission_planner/screenshots/MS Home Interfacejpg" width="350"><br>
-<b>Flight Modes</b>
+<img src="mission_planner/screenshots/MS%20Home%20Interface.png" width="350"><br>
+<b>Mission Planner Home Interface</b>
 </td>
 
 <td align="center">
-<img src="mission_planner/screenshots/standard params.jpg" width="350"><br>
-<b>Radio Calibration</b>
+<img src="mission_planner/screenshots/Standard%20Params.png" width="350"><br>
+<b>Standard Parameters</b>
 </td>
 </tr>
 
 <tr>
 <td align="center">
-<img src="mission_planner/screenshots/radio calibration.jpg" width="350"><br>
-<b>Compass Calibration</b>
+<img src="mission_planner/screenshots/radio%20caliberation.png" width="350"><br>
+<b>Radio Calibration</b>
 </td>
 
 <td align="center">
-<img src="mission_planner/screenshots/path mapping.jpg" width="350"><br>
+<img src="mission_planner/screenshots/fail%20safe%20caliberation.png" width="350"><br>
+<b>Failsafe Configuration</b>
+</td>
+</tr>
+
+<tr>
+<td align="center">
+<img src="mission_planner/screenshots/path%20mapping.png" width="350"><br>
 <b>Waypoint Mission Planning</b>
+</td>
+
+<td align="center">
+<img src="mission_planner/screenshots/frame.png" width="350"><br>
+<b>Frame Configuration</b>
+</td>
+</tr>
+
+<tr>
+<td align="center">
+<img src="mission_planner/screenshots/gauges.png" width="350"><br>
+<b>Flight Gauges</b>
+</td>
+
+<td align="center">
+<img src="mission_planner/screenshots/params%20tuning.png" width="350"><br>
+<b>Parameter Tuning</b>
 </td>
 </tr>
 </table>
@@ -255,7 +330,7 @@ Detailed project documentation is available below:
 
 - [Assembly Guide](docs/assembly_guide.md)
 - [Calibration Guide](docs/calibration_guide.md)
-- [Flight Modes Guide](docs/flight_modes.md)
+- [Flight Modes Guide](config/flight-modes.md)
 - [Components List](hardware/components_list.md)
 - [Mission Planner Parameters](mission_planner/parameters.md)
 
